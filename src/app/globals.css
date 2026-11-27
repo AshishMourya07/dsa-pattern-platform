@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-muted: #a6afc6;
+  --color-line: #283044;
+  --color-accent: #aab4ff;
+}
+
+:root {
+  color-scheme: dark;
+  background: #0c101a;
+}
+
+body {
+  min-height: 100vh;
+  color: #f1f3ff;
+  background:
+    radial-gradient(ellipse 55rem 35rem at 88% -5%, #22264d 0%, transparent 73%),
+    radial-gradient(ellipse 42rem 28rem at 0% 24%, #141d35 0%, transparent 75%),
+    #0c101a;
+}
+
+.shell {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.brand-icon, .stat-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #3c4674;
+  border-radius: .75rem;
+  background: #252e55;
+  color: var(--color-accent);
+}
+
+.summary-grid, .pattern-card, .filter-field {
+  background: linear-gradient(145deg, #1e263de8, #141a29d9);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+.summary-grid {
+  overflow: hidden;
+}
+
+.stat {
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border-right: 1px solid var(--color-line);
+}
+
+.stat:last-child { border-right: 0; }
+
+@media (max-width: 63.99rem) {
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--color-line); }
+}
+
+@media (max-width: 25rem) {
+  .stat-icon { display: none; }
+}
+
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .8rem;
+  border-radius: .7rem;
+  color: var(--color-muted);
+}
+
+.filter-field input, .filter-field select {
+  width: 100%;
+  color: #f1f3ff;
+  font-size: .875rem;
+}
+
+.filter-field input::placeholder { color: var(--color-muted); }
+.filter-field select { cursor: pointer; }
+.filter-field option { background: #161d30; }
+.filter-field input:focus-visible, .filter-field select:focus-visible { outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+.pattern-card {
+  padding: 1.25rem;
+  min-height: 100%;
+  transition: border-color 160ms ease;
+}
+
+.pattern-card:hover, .pattern-card:focus-within { border-color: #565e89; }
+
+@media (min-width: 64rem) {
+  .bento-grid > :nth-child(10n+1), .bento-grid > :nth-child(10n+7) {
+    grid-column: span 2;
+  }
+}
+
+.pattern-order {
+  border-radius: .5rem;
+  padding: .25rem .45rem;
+  background: #293354;
+  color: #c0c9ff;
+  font: 600 .8rem/1.4 ui-monospace, monospace;
+}
+
+.origin, .difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border: 1px solid #38445d;
+  border-radius: 999px;
+  padding: .2rem .55rem;
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+.origin { color: #c2cbe0; background: #202a3a; }
+.origin-added { color: #dac7ff; background: #302549; border-color: #4e3c6a; }
+.difficulty-easy { color: #9de9cb; background: #1a3736; border-color: #2e504c; }
+.difficulty-medium { color: #ffdc9c; background: #3a3025; border-color: #55463a; }
+.difficulty-hard { color: #ffb0bc; background: #422936; border-color: #59404c; }
+
+summary::-webkit-details-marker { display: none; }
+
+.workspace-input {
+  border: 1px solid var(--color-line);
+  border-radius: .55rem;
+  background: #111626;
+  padding: .5rem .7rem;
+  font-size: .875rem;
+}
+
+.workspace-input::placeholder { color: var(--color-muted); }
+
+.workspace-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid #3c4674;
+  border-radius: .55rem;
+  background: #252e55;
+  padding: .5rem .7rem;
+  color: var(--color-accent);
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.workspace-button:hover:not(:disabled) { background: #313c6a; }
+.workspace-button:disabled { opacity: .5; cursor: default; }
+.bento-grid > :target { border-color: var(--color-accent); }
+
+.solved-progress {
+  display: block;
+  width: 100%;
+  height: .4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: var(--color-line);
+  accent-color: var(--color-accent);
+}
+
+.solved-progress::-webkit-progress-bar { background: var(--color-line); }
+.solved-progress::-webkit-progress-value { background: var(--color-accent); border-radius: 999px; }
+.solved-progress::-moz-progress-bar { background: var(--color-accent); border-radius: 999px; }
